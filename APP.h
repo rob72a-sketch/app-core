@@ -7,7 +7,15 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
-
+//----------------------------------------------
+#ifndef APP_WARN_MESSAGE
+        #define APP_WARN_MESSAGE(msg)                                      \
+        do                                                            \
+        {                                                             \
+            fprintf(stderr, "WARNING [%s:%d]: ", __FILE__, __LINE__); \
+            fprintf(stderr, "%s", msg);                               \
+        }while(0);
+#endif
 //----------------------------------------------
 #if defined(__cplusplus) && (__cplusplus >= 201103L)
         #include <stdexcept>
